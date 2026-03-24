@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DoorDash Platform Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E8280B;
+  --red-light: #fdf0ee;
+  --ink: #111111;
+  --ink2: #444;
+  --ink3: #888;
+  --rule: #ddd;
+  --bg: #FAFAF8;
+  --white: #fff;
+  --green: #1a7a4a;
+  --amber: #9a5f00;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@media print {
+  body { background: white; padding: 0; }
+  .page { box-shadow: none; }
+}
+
+body {
+  background: #e0ddd6;
+  font-family: 'IBM Plex Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.page {
+  background: var(--bg);
+  width: 100%;
+  max-width: 920px;
+  box-shadow: 0 8px 60px rgba(0,0,0,0.22);
+  position: relative;
+}
+
+/* ── TOP ACCENT ── */
+.red-rule {
+  height: 4px;
+  background: linear-gradient(90deg, var(--red) 0%, rgba(232,40,11,0.15) 70%, transparent 100%);
+}
+
+/* ── HEADER ── */
+.hd {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 32px 44px 26px;
+  border-bottom: 2px solid var(--ink);
+  gap: 32px;
+}
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+.hd-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.hd-title span { color: var(--red); }
+
+.hd-sub {
+  margin-top: 9px;
+  font-size: 0.8rem;
+  color: var(--ink3);
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 460px;
+}
+
+/* Stats */
+.hd-stats {
+  display: flex;
+  gap: 20px;
+  flex-shrink: 0;
+  align-items: stretch;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  background: white;
+  min-width: 72px;
+  position: relative;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--red);
+}
+
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-l {
+  font-size: 0.55rem;
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink3);
+}
+
+/* ── THESIS BAND ── */
+.thesis {
+  padding: 18px 44px;
+  background: var(--ink);
+  display: flex;
+  flex-direction: row;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.thesis-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.thesis-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.thesis-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.6;
+}
+
+.thesis-text strong { color: var(--red); font-weight: 700; }
+
+.thesis-roles {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.thesis-role {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-left: 2px solid var(--red);
+  padding: 8px 12px;
+  border-radius: 2px;
+}
+
+.thesis-role-tag {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.thesis-role-text {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.55;
+  font-weight: 300;
+  font-style: normal;
+}
+
+/* ── ADVANTAGES ── */
+.adv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+
+.divider { background: var(--rule); }
+
+.adv-col {
+  padding: 22px 26px;
+}
+
+.adv-icon {
+  width: 36px; height: 36px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--red-light);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.adv-icon svg { width: 18px; height: 18px; }
+
+.adv-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+
+.adv-col h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.adv-col p {
+  font-size: 0.73rem;
+  color: var(--ink2);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ── FLYWHEEL ── */
+.flywheel-row {
+  padding: 20px 36px;
+  border-bottom: 1px solid var(--rule);
+  background: white;
+}
+
+.fw-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fw-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.fw-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.fw-node {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.fw-node-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  flex-shrink: 0;
+}
+
+.fw-node-icon svg { width: 18px; height: 18px; }
+
+.fw-node-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.fw-node-sub {
+  font-size: 0.57rem;
+  color: var(--ink3);
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.fw-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 0 6px;
+}
+
+.fw-arrow-line {
+  width: 28px;
+  height: 1.5px;
+  background: var(--red);
+  position: relative;
+}
+
+.fw-arrow-line::after {
+  content: '';
+  position: absolute;
+  right: -1px; top: -3px;
+  border-left: 5px solid var(--red);
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+}
+
+.fw-conn-label {
+  font-size: 0.53rem;
+  color: var(--ink3);
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+}
+
+.fw-center-node {
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border-left: 1px dashed var(--rule);
+  border-right: 1px dashed var(--rule);
+  padding: 0 14px;
+  margin: 0 4px;
+}
+
+.fw-center-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fw-center-icon svg { width: 20px; height: 20px; }
+
+.fw-center-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-align: center;
+}
+
+.fw-center-sub {
+  font-size: 0.6rem;
+  color: var(--ink3);
+  text-align: center;
+  line-height: 1.4;
+  font-weight: 300;
+}
+
+/* ── BOTTOM GRID ── */
+.bottom {
+  display: grid;
+  grid-template-columns: 1.15fr 1px 1fr 1px 0.9fr;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ── EXPERIMENTS ── */
+.exp { padding: 20px 24px; }
+
+.section-hd {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.section-hd svg { flex-shrink: 0; }
+
+.exp-block { margin-bottom: 14px; }
+.exp-block:last-child { margin-bottom: 0; }
+
+.exp-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+.exp-title-icon {
+  width: 22px; height: 22px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-title-icon.consumer { background: rgba(232,40,11,0.08); }
+.exp-title-icon.merchant { background: rgba(26,122,74,0.08); }
+.exp-title-icon svg { width: 12px; height: 12px; }
+
+.exp-title h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.exp-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 3px;
+  align-items: baseline;
+}
+
+.exp-lbl {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--ink3);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  min-width: 74px;
+}
+
+.exp-val {
+  font-size: 0.7rem;
+  color: var(--ink2);
+  line-height: 1.45;
+  font-weight: 300;
+}
+
+/* ── RISKS ── */
+.risks { padding: 20px 24px; }
+
+.risk-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 11px;
+  align-items: flex-start;
+}
+
+.risk-item:last-child { margin-bottom: 0; }
+
+.risk-icon {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.risk-icon.amber { background: rgba(154,95,0,0.1); }
+.risk-icon.amber svg { color: var(--amber); }
+.risk-icon.red { background: rgba(232,40,11,0.1); }
+.risk-icon.red svg { color: var(--red); }
+.risk-icon svg { width: 13px; height: 13px; }
+
+.risk-body h4 {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+.risk-body p {
+  font-size: 0.65rem;
+  color: var(--ink3);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* ── 90 DAYS ── */
+.days { padding: 20px 24px; }
+
+.phase {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 11px;
+  align-items: flex-start;
+}
+
+.phase:last-child { margin-bottom: 0; }
+
+.phase-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-weight: 500;
+}
+
+.phase-body {}
+
+.phase-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  margin-bottom: 2px;
+}
+
+.phase-body h4 {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.phase-body ul { list-style: none; }
+
+.phase-body ul li {
+  font-size: 0.64rem;
+  color: var(--ink3);
+  line-height: 1.5;
+  font-weight: 300;
+  padding-left: 9px;
+  position: relative;
+}
+
+.phase-body ul li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-size: 0.9rem;
+  line-height: 1.1;
+}
+
+/* ── VALUE BAND ── */
+.value-band {
+  padding: 18px 44px;
+  background: var(--red-light);
+  border-top: 1px solid rgba(232,40,11,0.15);
+  border-bottom: 1px solid rgba(232,40,11,0.15);
+}
+
+.value-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.value-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(232,40,11,0.2);
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+}
+
+.value-divider { background: rgba(232,40,11,0.15); }
+
+.value-col { padding: 0 20px; }
+.value-col:first-child { padding-left: 0; }
+.value-col:last-child { padding-right: 0; }
+
+.value-role-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.value-item {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  font-size: 0.7rem;
+  color: var(--ink2);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+.value-item:last-child { margin-bottom: 0; }
+
+.value-bullet {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* ── FOOTER ── */
+.ft {
+  padding: 12px 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+}
+
+.ft-left, .ft-right {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.52rem;
+  color: var(--ink3);
+  letter-spacing: 0.06em;
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="red-rule"></div>
+
+  <!-- HEADER -->
+  <div class="hd">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        DoorDash · New Verticals · Platform Strategy
+      </div>
+      <h1 class="hd-title">Two Sides.<br><span>One Flywheel.</span></h1>
+      <p class="hd-sub">At ~61% US market share, DoorDash's next moat is platform depth. One compelling path: increasing value per interaction on both sides through consumer financial products and merchant operations tooling.</p>
+    </div>
+    <div class="hd-stats">
+      <div class="stat-card">
+        <div class="stat-n">37M+</div>
+        <div class="stat-l">MAU (late 2023 est.)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">550K+</div>
+        <div class="stat-l">Merchants (est. 2024)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">~61%</div>
+        <div class="stat-l">US share, orders, 2024</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THESIS BAND -->
+  <div class="thesis">
+    <div class="thesis-label">Core Thesis</div>
+    <div class="thesis-content">
+    <p class="thesis-text">Market share is won. <strong>Platform depth is next.</strong> Consumer financial products convert transactional loyalty into financial loyalty. Merchant tooling converts platform data into quality improvements. Both loops reinforce each other through the same data layer.</p>
+    <div class="thesis-roles">
+      <div class="thesis-role">
+        <span class="thesis-role-tag">Consumer Financials</span>
+        <span class="thesis-role-text">Unlock ARPU and order frequency via platform-native stored value, rewards, and tenders, tested through wallet activation A/Bs, checkout offer experiments, and risk/abuse guardrails built in from day one.</span>
+      </div>
+      <div class="thesis-role">
+        <span class="thesis-role-tag">Merchant Live Order Experience</span>
+        <span class="thesis-role-text">Reduce defects per 100 orders through merchant tooling, prep-time accuracy improvements, and order throttling experiments, validated with field visits before anything is built.</span>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- STRUCTURAL ADVANTAGES -->
+  <div class="adv-grid">
+    <div class="adv-col">
+      <div class="adv-icon">
+        <!-- Database / data icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/>
+          <path d="M3 5v4c0 1.657 4.029 3 9 3s9-1.343 9-3V5"/>
+          <path d="M3 9v4c0 1.657 4.029 3 9 3s9-1.343 9-3V9"/>
+          <path d="M3 13v4c0 1.657 4.029 3 9 3s9-1.343 9-3v-4"/>
+        </svg>
+      </div>
+      <div class="adv-tag">Structural Advantage 01</div>
+      <h3>Behavioral Data at Scale</h3>
+      <p>Longitudinal data on consumer spend, merchant order volume, fulfillment quality, and platform behavior. Difficult to replicate at the same scale and can power better products on both sides.</p>
+    </div>
+    <div class="divider"></div>
+    <div class="adv-col">
+      <div class="adv-icon">
+        <!-- Zap / embedded distribution icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <div class="adv-tag">Structural Advantage 02</div>
+      <h3>Embedded Distribution</h3>
+      <p>New products offered at the moment of a natural need (consumer at checkout, merchant reviewing dashboard) convert at far higher rates than standalone products. DoorDash creates those moments at scale.</p>
+    </div>
+    <div class="divider"></div>
+    <div class="adv-col">
+      <div class="adv-icon">
+        <!-- Shield / trust icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+      </div>
+      <div class="adv-tag">Structural Advantage 03</div>
+      <h3>Two-Sided Trust</h3>
+      <p>Consumers store payment methods. Merchants trust DoorDash with revenue. In fintech and ops, trust is one of the hardest things to build. DoorDash has a head start on both sides.</p>
+    </div>
+  </div>
+
+  <!-- FLYWHEEL -->
+  <div class="flywheel-row">
+    <div class="fw-label">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="2.5" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+      Platform Flywheel
+    </div>
+    <div class="fw-track">
+
+      <!-- Node 1: Merchant Ops -->
+      <div class="fw-node">
+        <div class="fw-node-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="fw-node-title">Better Merchant Ops</div>
+        <div class="fw-node-sub">Quality · Speed · Accuracy</div>
+      </div>
+
+      <div class="fw-connector">
+        <div class="fw-arrow-line"></div>
+        <div class="fw-conn-label">better experience</div>
+      </div>
+
+      <!-- Center: Platform -->
+      <div class="fw-center-node">
+        <div class="fw-center-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+          </svg>
+        </div>
+        <div class="fw-center-title">DoorDash Platform</div>
+        <div class="fw-center-sub">Data · Trust · Distribution</div>
+      </div>
+
+      <div class="fw-connector">
+        <div class="fw-arrow-line"></div>
+        <div class="fw-conn-label">more loyal spend</div>
+      </div>
+
+      <!-- Node 2: Consumer Financial -->
+      <div class="fw-node">
+        <div class="fw-node-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+          </svg>
+        </div>
+        <div class="fw-node-title">Consumer Financial Products</div>
+        <div class="fw-node-sub">Rewards · Stored Value · Card</div>
+      </div>
+
+      <div class="fw-connector">
+        <div class="fw-arrow-line"></div>
+        <div class="fw-conn-label">more frequent orders</div>
+      </div>
+
+      <!-- Node 3: More Orders -->
+      <div class="fw-node">
+        <div class="fw-node-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+        </div>
+        <div class="fw-node-title">Better Economics</div>
+        <div class="fw-node-sub">More data · Better products</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM GRID -->
+  <div class="bottom">
+
+    <!-- Experiments -->
+    <div class="exp">
+      <div class="section-hd">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 9H13v3h5V9.5c0-.28-.22-.5-.5-.5h-2z"/><path d="M10 9.5c0-.28-.22-.5-.5-.5H7v3h3V9.5z"/><path d="M3 14.5V17h3v-3H3.5c-.28 0-.5.22-.5.5z"/><path d="M10 14H7v3h3v-2.5c0-.28-.22-.5-.5-.5H10z"/></svg>
+        Experiment Design
+      </div>
+
+      <!-- Consumer Experiment -->
+      <div class="exp-block">
+        <div class="exp-title">
+          <div class="exp-title-icon consumer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h3>Consumer: Stored-Value Wallet Activation</h3>
+        </div>
+        <div class="exp-row"><span class="exp-lbl">Treatment</span><span class="exp-val">DashPass users offered $5 bonus on first $20 wallet load at checkout</span></div>
+        <div class="exp-row"><span class="exp-lbl">Control</span><span class="exp-val">Standard checkout, no prompt</span></div>
+        <div class="exp-row"><span class="exp-lbl">Primary</span><span class="exp-val">Order frequency delta at 90 days vs. matched cohort</span></div>
+        <div class="exp-row"><span class="exp-lbl">Secondary</span><span class="exp-val">AOV, load rate, 30/60/90-day churn</span></div>
+        <div class="exp-row"><span class="exp-lbl">Guardrail</span><span class="exp-val">Auto-pause if chargebacks exceed baseline by 0.5%</span></div>
+      </div>
+
+      <!-- Merchant Experiment -->
+      <div class="exp-block">
+        <div class="exp-title">
+          <div class="exp-title-icon merchant">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a7a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Merchant: Prep-Time at Peak Hours</h3>
+        </div>
+        <div class="exp-row"><span class="exp-lbl">Treatment</span><span class="exp-val">Weekly brief with peak-hour prep data, prompt to update quoted Fri/Sat prep time</span></div>
+        <div class="exp-row"><span class="exp-lbl">Control</span><span class="exp-val">Same cohort, no brief or prompt</span></div>
+        <div class="exp-row"><span class="exp-lbl">Primary</span><span class="exp-val">On-time pickup rate at 60 days vs. pre-baseline</span></div>
+        <div class="exp-row"><span class="exp-lbl">Threshold</span><span class="exp-val">5%+ improvement, no negative shift in order volume</span></div>
+        <div class="exp-row"><span class="exp-lbl">Guardrail</span><span class="exp-val">Monitor for prep-time padding to game metric</span></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Risks -->
+    <div class="risks">
+      <div class="section-hd">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Risks Worth Naming
+      </div>
+
+      <div class="risk-item">
+        <div class="risk-icon amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9a5f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="risk-body">
+          <h4>Optimizing Metrics vs. Solving Problems</h4>
+          <p>Pressure to show quick improvement can produce interventions that move the number without addressing root cause. First-principles validation before building is the guard.</p>
+        </div>
+      </div>
+
+      <div class="risk-item">
+        <div class="risk-icon amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9a5f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="risk-body">
+          <h4>Product Complexity Eroding Trust</h4>
+          <p>Confusing or opaque financial products damage platform trust disproportionately. Consumers hold financial relationships to a higher standard than logistics. Start simple.</p>
+        </div>
+      </div>
+
+      <div class="risk-item">
+        <div class="risk-icon red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="risk-body">
+          <h4>Cross-Functional Alignment Velocity</h4>
+          <p>Both workstreams span Product, Engineering, Analytics, Finance, and Ops. The rate-limiting factor is rarely the idea. It's alignment. Over-communicate early, keep pilots small.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 90 Days -->
+    <div class="days">
+      <div class="section-hd">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        First 90 Days
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">1</div>
+        <div class="phase-body">
+          <div class="phase-tag">Days 0–30 · Understand</div>
+          <h4>Get to the lowest level of detail</h4>
+          <ul>
+            <li>Interview consumers on financial friction at checkout</li>
+            <li>Visit merchants: what data would actually change behavior?</li>
+            <li>Audit quality data: which failure types are most fixable?</li>
+            <li>Map cross-functional landscape and decision rights</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">2</div>
+        <div class="phase-body">
+          <div class="phase-tag">Days 30–60 · Define</div>
+          <h4>Turn observations into hypotheses</h4>
+          <ul>
+            <li>Draft stored value requirements: simplest version that tests retention</li>
+            <li>Define merchant intervention: smallest experiment that reveals whether it works</li>
+            <li>Align on success metrics before building anything</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">3</div>
+        <div class="phase-body">
+          <div class="phase-tag">Days 60–90 · Test</div>
+          <h4>Launch small, learn fast</h4>
+          <ul>
+            <li>Run consumer A/B with defined measurable cohort</li>
+            <li>Launch merchant quality pilot in 1 to 2 markets</li>
+            <li>Write the learnings doc: what worked, what's next</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /bottom -->
+
+  <!-- HOW I'D ADD VALUE -->
+  <div class="value-band">
+    <div class="value-label">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E8280B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      How I'd Add Value
+    </div>
+    <div class="value-grid">
+      <div class="value-col">
+        <div class="value-role-tag">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Consumer Financials
+        </div>
+        <div class="value-item">
+          <span class="value-bullet"></span>
+          <span>Design and analyze A/B experiments for stored value and checkout offer products, from hypothesis to SQL to go/no-go recommendation.</span>
+        </div>
+        <div class="value-item">
+          <span class="value-bullet"></span>
+          <span>Define MVP requirements for wallet and rewards launch, translating cross-functional inputs (Product, Risk, Finance) into a clear execution plan with embedded abuse guardrails.</span>
+        </div>
+      </div>
+      <div class="value-divider"></div>
+      <div class="value-col">
+        <div class="value-role-tag">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Merchant Live Order Experience
+        </div>
+        <div class="value-item">
+          <span class="value-bullet"></span>
+          <span>Partner 1:1 with top merchant cohorts on prep-time and defect-reduction pilots: field visits first, data second, intervention third.</span>
+        </div>
+        <div class="value-item">
+          <span class="value-bullet"></span>
+          <span>Build a feedback loop from in-market experiment learnings into the product roadmap, closing the gap between what merchants tell us and what we actually ship.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ft">
+    <div class="ft-left">Meghan Desai · Independent Analysis · 2026 · Not affiliated with DoorDash</div>
+    <div class="ft-right">~61% US share est. 3rd-party panel data · Merchant count est. 2024</div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>
